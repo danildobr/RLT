@@ -1,0 +1,10 @@
+# Telegram bot framework
+aiogram==3.6.0  
+psycopg2-binary==2.9.9  
+SQLAlchemy==2.0.30      
+aiohttp==3.9.5
+python-dateutil==2.9.0  
+requests==2.32.3
+python-dotenv==1.0.1
+#для логгирования 
+loguru==0.7.2
