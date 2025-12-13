@@ -102,3 +102,98 @@
 2025-12-13 17:08:05.959 | ERROR    | utils.db_queries:execute_query:19 - Ошибка выполнения запроса: Неизвестная таблица: None
 2025-12-13 17:08:05.960 | ERROR    | handlers.message_handler:handle_text_message:68 - Ошибка при обработке запроса: Неизвестная таблица: None
 2025-12-13 17:08:48.151 | INFO     | __main__:<module>:50 - Бот остановлен пользователем
+2025-12-13 17:12:59.896 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 17:16:23.553 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько видео у креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 набрали больше 10 000 просмотров по итоговой статистике?
+2025-12-13 17:16:23.554 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько видео у креатора с id aca1061a9d324ecf8c3f...
+2025-12-13 17:16:24.956 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}}
+2025-12-13 17:16:24.956 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}
+2025-12-13 17:16:25.016 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 4
+2025-12-13 17:16:25.218 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 4
+2025-12-13 17:17:44.856 | INFO     | __main__:<module>:50 - Бот остановлен пользователем
+2025-12-13 17:17:50.977 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 17:18:03.158 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: Сколько видео у креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 набрали больше 10 000 просмотров по итоговой статистике?
+2025-12-13 17:18:03.159 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько видео у креатора с id aca1061a9d324ecf8c3f...
+2025-12-13 17:18:05.150 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}}
+2025-12-13 17:18:05.151 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}
+2025-12-13 17:18:05.206 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 4
+2025-12-13 17:18:05.517 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 4
+2025-12-13 17:18:26.369 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько видео у креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 набрали больше 10 000 просмотров по итоговой статистике?
+2025-12-13 17:18:26.373 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько видео у креатора с id aca1061a9d324ecf8c3f...
+2025-12-13 17:18:27.942 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}}
+2025-12-13 17:18:27.944 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}
+2025-12-13 17:18:27.947 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 4
+2025-12-13 17:18:28.051 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 4
+2025-12-13 17:18:28.768 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько видео опубликовал креатор с id 8b76e572635b400c9052286a56176e03 в период с 1 ноября 2025 по 5 ноября 2025 включительно? Под периодом иметь в виду дату публикации видео.
+2025-12-13 17:18:28.771 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько видео опубликовал креатор с id 8b76e572635...
+2025-12-13 17:18:30.594 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': '8b76e572635b400c9052286a56176e03', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}}
+2025-12-13 17:18:30.595 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': '8b76e572635b400c9052286a56176e03', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}
+2025-12-13 17:18:30.604 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 3
+2025-12-13 17:18:30.723 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 3
+2025-12-13 17:18:31.412 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько всего есть замеров статистики (по всем видео), в которых число просмотров за час оказалось отрицательным — то есть по сравнению с предыдущим замером количество просмотров стало меньше?
+2025-12-13 17:18:31.415 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько всего есть замеров статистики (по всем вид...
+2025-12-13 17:18:32.350 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'count', 'field': '*', 'filters': {'delta_views_count': {'<': 0}}}
+2025-12-13 17:18:32.351 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=count, field=*, filters={'delta_views_count': {'<': 0}}
+2025-12-13 17:18:32.373 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 24
+2025-12-13 17:18:32.520 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 24
+2025-12-13 17:18:33.170 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Какое суммарное количество просмотров набрали все видео, опубликованные в июне 2025 года?
+2025-12-13 17:18:33.172 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Какое суммарное количество просмотров набрали все ...
+2025-12-13 17:18:34.558 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'sum', 'field': 'views_count', 'filters': {'date_range': {'field': 'video_created_at', 'from': '2025-06-01', 'to': '2025-06-30'}}}
+2025-12-13 17:18:34.559 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=sum, field=views_count, filters={'date_range': {'field': 'video_created_at', 'from': '2025-06-01', 'to': '2025-06-30'}}
+2025-12-13 17:18:34.568 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 17668
+2025-12-13 17:18:34.700 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 17668
+2025-12-13 17:18:35.894 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: На сколько просмотров суммарно выросли все видео креатора с id cd87be38b50b4fdd8342bb3c383f3c7d в промежутке с 10:00 до 15:00 (по тому времени, которое хранится в замерах) 28 ноября 2025 года? Нужно сложить изменения просмотров между замерами, попадающими в этот интервал
+2025-12-13 17:18:35.899 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: На сколько просмотров суммарно выросли все видео к...
+2025-12-13 17:18:37.899 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'sum', 'field': 'delta_views_count', 'filters': {'creator_id': 'cd87be38b50b4fdd8342bb3c383f3c7d', 'date_range': {'field': 'created_at', 'from': '2025-11-28T10:00:00', 'to': '2025-11-28T15:00:00'}}}
+2025-12-13 17:18:37.901 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=sum, field=delta_views_count, filters={'creator_id': 'cd87be38b50b4fdd8342bb3c383f3c7d', 'date_range': {'field': 'created_at', 'from': '2025-11-28T10:00:00', 'to': '2025-11-28T15:00:00'}}
+2025-12-13 17:18:37.902 | ERROR    | utils.db_queries:execute_query:19 - Ошибка выполнения запроса: type object 'Video_snapshots' has no attribute 'creator_id'
+2025-12-13 17:18:37.903 | ERROR    | handlers.message_handler:handle_text_message:68 - Ошибка при обработке запроса: type object 'Video_snapshots' has no attribute 'creator_id'
+2025-12-13 17:23:15.545 | INFO     | __main__:<module>:50 - Бот остановлен пользователем
+2025-12-13 17:23:21.447 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 17:23:49.840 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько видео у креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 набрали больше 10 000 просмотров по итоговой статистике?
+2025-12-13 17:23:49.843 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Сколько видео у креатора с id aca1061a9d324ecf8c3f...
+2025-12-13 17:23:51.297 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}}
+2025-12-13 17:23:51.298 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'views_count': {'>': 10000}}
+2025-12-13 17:23:51.355 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 4
+2025-12-13 17:23:51.639 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 4
+2025-12-13 17:23:52.251 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько видео опубликовал креатор с id 8b76e572635b400c9052286a56176e03 в период с 1 ноября 2025 по 5 ноября 2025 включительно? Под периодом иметь в виду дату публикации видео.
+2025-12-13 17:23:52.252 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Сколько видео опубликовал креатор с id 8b76e572635...
+2025-12-13 17:23:54.080 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': '8b76e572635b400c9052286a56176e03', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}}
+2025-12-13 17:23:54.082 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': '8b76e572635b400c9052286a56176e03', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}
+2025-12-13 17:23:54.093 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 3
+2025-12-13 17:23:54.207 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 3
+2025-12-13 17:23:54.831 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько всего есть замеров статистики (по всем видео), в которых число просмотров за час оказалось отрицательным — то есть по сравнению с предыдущим замером количество просмотров стало меньше?
+2025-12-13 17:23:54.832 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Сколько всего есть замеров статистики (по всем вид...
+2025-12-13 17:23:55.844 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'count', 'field': '*', 'filters': {'delta_views_count': {'<': 0}}}
+2025-12-13 17:23:55.845 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=count, field=*, filters={'delta_views_count': {'<': 0}}
+2025-12-13 17:23:55.857 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 24
+2025-12-13 17:23:56.054 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 24
+2025-12-13 17:23:56.681 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Какое суммарное количество просмотров набрали все видео, опубликованные в июне 2025 года?
+2025-12-13 17:23:56.682 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Какое суммарное количество просмотров набрали все ...
+2025-12-13 17:23:58.276 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'videos', 'operation': 'sum', 'field': 'views_count', 'filters': {'date_range': {'field': 'video_created_at', 'from': '2025-06-01', 'to': '2025-06-30'}}}
+2025-12-13 17:23:58.277 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=sum, field=views_count, filters={'date_range': {'field': 'video_created_at', 'from': '2025-06-01', 'to': '2025-06-30'}}
+2025-12-13 17:23:58.281 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 17668
+2025-12-13 17:23:58.387 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 17668
+2025-12-13 17:23:59.028 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: На сколько просмотров суммарно выросли все видео креатора с id cd87be38b50b4fdd8342bb3c383f3c7d в промежутке с 10:00 до 15:00 (по тому времени, которое хранится в замерах) 28 ноября 2025 года? Нужно сложить изменения просмотров между замерами, попадающими в этот интервал
+2025-12-13 17:23:59.030 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: На сколько просмотров суммарно выросли все видео к...
+2025-12-13 17:24:01.009 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'sum', 'field': 'delta_views_count', 'filters': {'creator_id': 'cd87be38b50b4fdd8342bb3c383f3c7d', 'date_range': {'field': 'created_at', 'from': '2025-11-28 10:00', 'to': '2025-11-28 15:00'}}}
+2025-12-13 17:24:01.010 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=sum, field=delta_views_count, filters={'creator_id': 'cd87be38b50b4fdd8342bb3c383f3c7d', 'date_range': {'field': 'created_at', 'from': '2025-11-28 10:00', 'to': '2025-11-28 15:00'}}
+2025-12-13 17:24:01.020 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 757
+2025-12-13 17:24:01.178 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 757
+2025-12-13 17:24:01.846 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Сколько разных креаторов имеют хотя бы одно видео, которое в итоге набрало больше 100 000 просмотров?
+2025-12-13 17:24:01.849 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Сколько разных креаторов имеют хотя бы одно видео,...
+2025-12-13 17:24:02.873 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'videos', 'operation': 'count_distinct', 'field': 'creator_id', 'filters': {'views_count': {'>': 100000}}}
+2025-12-13 17:24:02.874 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count_distinct, field=creator_id, filters={'views_count': {'>': 100000}}
+2025-12-13 17:24:02.880 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 3
+2025-12-13 17:24:03.078 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 3
+2025-12-13 17:24:03.699 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 7132644566: Для креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 посчитай, в скольких разных календарных днях ноября 2025 года он публиковал хотя бы одно видео.
+2025-12-13 17:24:03.700 | INFO     | services.llm_service:parse_natural_language_query:149 - Отправка запроса к YandexGPT: Для креатора с id aca1061a9d324ecf8c3fa2bb32d7be63...
+2025-12-13 17:24:05.474 | INFO     | services.llm_service:parse_natural_language_query:187 - Получена структура запроса: {'table': 'videos', 'operation': 'count_distinct', 'field': 'video_created_at', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-30'}}}
+2025-12-13 17:24:05.474 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count_distinct, field=video_created_at, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-30'}}
+2025-12-13 17:24:05.484 | INFO     | services.query_builder:build_sql_query:170 - Результат запроса: 10
+2025-12-13 17:24:05.586 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 7132644566: 10
+2025-12-13 17:25:00.036 | INFO     | __main__:<module>:50 - Бот остановлен пользователем
+2025-12-13 18:56:09.125 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 18:56:21.676 | INFO     | __main__:<module>:50 - Бот остановлен пользователем
+2025-12-13 14:21:03.757 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 15:00:23.132 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 15:07:23.659 | INFO     | __main__:main:34 - Бот запущен и готов к работе

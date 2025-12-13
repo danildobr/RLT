@@ -19,23 +19,34 @@ MONTHS_RU = {
 }
 
 
-def parse_russian_date(date_string: str) -> datetime:
+def parse_russian_date(date_string: str, time_string: str = None) -> datetime:
     """
-    Парсит дату на русском языке
+    Парсит дату на русском языке с опциональным временем
     
     Примеры:
-    - "28 ноября 2025" -> datetime(2025, 11, 28)
-    - "1 ноября 2025" -> datetime(2025, 11, 1)
-    - "2025-11-28" -> datetime(2025, 11, 28)
+    - "28 ноября 2025" -> datetime(2025, 11, 28, 0, 0, 0)
+    - "1 ноября 2025" -> datetime(2025, 11, 1, 0, 0, 0)
+    - "2025-11-28" -> datetime(2025, 11, 28, 0, 0, 0)
+    - "28 ноября 2025", "10:00" -> datetime(2025, 11, 28, 10, 0, 0)
     """
     if not date_string:
         return datetime.now()
     
     date_string = date_string.strip().lower()
     
+    # Парсим время, если указано
+    hour = 0
+    minute = 0
+    if time_string:
+        time_match = re.match(r'(\d{1,2}):(\d{2})', time_string.strip())
+        if time_match:
+            hour = int(time_match.group(1))
+            minute = int(time_match.group(2))
+    
     # Если уже в формате YYYY-MM-DD
     if re.match(r'^\d{4}-\d{2}-\d{2}$', date_string):
-        return datetime.strptime(date_string, '%Y-%m-%d')
+        dt = datetime.strptime(date_string, '%Y-%m-%d')
+        return dt.replace(hour=hour, minute=minute)
     
     # Паттерн: "28 ноября 2025" или "1 ноября 2025"
     pattern = r'(\d{1,2})\s+([а-я]+)\s+(\d{4})'
@@ -49,7 +60,7 @@ def parse_russian_date(date_string: str) -> datetime:
         if month_name in MONTHS_RU:
             month = MONTHS_RU[month_name]
             try:
-                return datetime(year, month, day)
+                return datetime(year, month, day, hour, minute)
             except ValueError as e:
                 logger.warning(f"Ошибка парсинга даты {date_string}: {e}")
                 return datetime.now()

@@ -15,7 +15,7 @@ YANDEX_CLOUD_FOLDER_ID = os.getenv('YANDEX_CLOUD_FOLDER_ID')
 user = os.getenv("POSTGRES_USER")
 password = os.getenv("POSTGRES_PASSWORD")
 host = os.getenv("POSTGRES_HOST", "localhost")
-port = os.getenv("POSTGRES_PORT", "5431")  # Порт по умолчанию для docker-compose
+port = os.getenv("POSTGRES_PORT", "5431" if host == "localhost" else "5432")
 db = os.getenv("POSTGRES_DB")
 
 encoded_password = quote_plus(password) if password else ""

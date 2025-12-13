@@ -28,20 +28,27 @@ def build_sql_query(query_structure: dict, session):
     # Выбираем модель
     if table == "videos":
         model = Videos
+        base_query = session.query(model)
     elif table == "Video_snapshots":
         model = Video_snapshots
+        # Если нужен фильтр по creator_id для Video_snapshots, делаем JOIN с Videos
+        if "creator_id" in filters:
+            base_query = session.query(model).join(Videos, model.video_id == Videos.id)
+        else:
+            base_query = session.query(model)
     else:
         raise ValueError(f"Неизвестная таблица: {table}")
-    
-    # Строим базовый запрос
-    query = session.query(model)
     
     # Применяем фильтры
     conditions = []
     
     # Фильтр по creator_id
     if "creator_id" in filters:
-        conditions.append(model.creator_id == filters["creator_id"])
+        if table == "videos":
+            conditions.append(model.creator_id == filters["creator_id"])
+        elif table == "Video_snapshots":
+            # Для Video_snapshots фильтруем через JOIN с Videos
+            conditions.append(Videos.creator_id == filters["creator_id"])
     
     # Фильтр по датам
     if "date_range" in filters:
@@ -58,13 +65,23 @@ def build_sql_query(query_structure: dict, session):
             date_field = model.created_at
         
         if date_from:
-            date_from_obj = parse_russian_date(date_from)
+            # Проверяем, есть ли время в строке даты
+            if " " in date_from and ":" in date_from:
+                # Дата с временем: "2025-11-28 10:00"
+                date_from_obj = parse_russian_date(date_from.split()[0], date_from.split()[1])
+            else:
+                date_from_obj = parse_russian_date(date_from)
             conditions.append(date_field >= date_from_obj)
         
         if date_to:
-            date_to_obj = parse_russian_date(date_to)
-            # Добавляем время 23:59:59 для включения всего дня
-            date_to_obj = date_to_obj.replace(hour=23, minute=59, second=59)
+            # Проверяем, есть ли время в строке даты
+            if " " in date_to and ":" in date_to:
+                # Дата с временем: "2025-11-28 15:00"
+                date_to_obj = parse_russian_date(date_to.split()[0], date_to.split()[1])
+            else:
+                date_to_obj = parse_russian_date(date_to)
+                # Добавляем время 23:59:59 для включения всего дня, если время не указано
+                date_to_obj = date_to_obj.replace(hour=23, minute=59, second=59)
             conditions.append(date_field <= date_to_obj)
     
     # Фильтр по views_count
@@ -98,31 +115,35 @@ def build_sql_query(query_structure: dict, session):
     
     # Применяем условия
     if conditions:
-        query = query.filter(and_(*conditions))
+        base_query = base_query.filter(and_(*conditions))
     
     # Выполняем операцию
     if operation == "count":
         if field == "*":
-            result = query.count()
+            result = base_query.count()
         else:
             # Подсчет по конкретному полю (исключая NULL)
             field_attr = getattr(model, field, None)
             if field_attr:
-                result = query.filter(field_attr.isnot(None)).count()
+                result = base_query.filter(field_attr.isnot(None)).count()
             else:
-                result = query.count()
+                result = base_query.count()
     
     elif operation == "count_distinct":
         field_attr = getattr(model, field, None)
         if field_attr:
-            result = query.distinct(field_attr).count()
+            result = base_query.distinct(field_attr).count()
         else:
-            result = query.count()
+            result = base_query.count()
     
     elif operation == "sum":
         field_attr = getattr(model, field, None)
         if field_attr:
-            sum_query = session.query(func.sum(field_attr))
+            # Для sum нужно использовать тот же базовый запрос с JOIN, если он есть
+            if table == "Video_snapshots" and "creator_id" in filters:
+                sum_query = session.query(func.sum(field_attr)).join(Videos, model.video_id == Videos.id)
+            else:
+                sum_query = session.query(func.sum(field_attr))
             if conditions:
                 sum_query = sum_query.filter(and_(*conditions))
             result = sum_query.scalar() or 0
@@ -132,7 +153,11 @@ def build_sql_query(query_structure: dict, session):
     elif operation == "avg":
         field_attr = getattr(model, field, None)
         if field_attr:
-            avg_query = session.query(func.avg(field_attr))
+            # Для avg нужно использовать тот же базовый запрос с JOIN, если он есть
+            if table == "Video_snapshots" and "creator_id" in filters:
+                avg_query = session.query(func.avg(field_attr)).join(Videos, model.video_id == Videos.id)
+            else:
+                avg_query = session.query(func.avg(field_attr))
             if conditions:
                 avg_query = avg_query.filter(and_(*conditions))
             result = avg_query.scalar() or 0

@@ -22,3 +22,6 @@ def init_db():
     except Exception as e:
         logger.error(f"Ошибка при инициализации базы данных: {e}")
         raise
+
+if __name__ == "__main__":
+    init_db()

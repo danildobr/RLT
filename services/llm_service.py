@@ -34,6 +34,9 @@ def get_schema_description():
 - Для подсчета общего количества видео используй таблицу videos
 - Для подсчета изменений за период используй таблицу Video_snapshots с полями delta_*
 - Для фильтрации по датам используй video_created_at в videos или created_at в Video_snapshots
+- Video_snapshots связана с videos через video_id (JOIN)
+- Если нужно фильтровать Video_snapshots по creator_id, система автоматически сделает JOIN с videos
+- Для фильтрации по времени используй формат "YYYY-MM-DD HH:MM" в date_range (например, "2025-11-28 10:00")
 """
 
 
@@ -56,6 +59,9 @@ def get_examples():
 
 5. "Сколько разных видео получали новые просмотры 27 ноября 2025?"
    Ответ: {"table": "Video_snapshots", "operation": "count_distinct", "field": "video_id", "filters": {"date_range": {"field": "created_at", "from": "2025-11-27", "to": "2025-11-27"}, "delta_views_count": {">": 0}}}
+
+6. "На сколько просмотров суммарно выросли все видео креатора с id cd87be38b50b4fdd8342bb3c383f3c7d в промежутке с 10:00 до 15:00 28 ноября 2025 года?"
+   Ответ: {"table": "Video_snapshots", "operation": "sum", "field": "delta_views_count", "filters": {"creator_id": "cd87be38b50b4fdd8342bb3c383f3c7d", "date_range": {"field": "created_at", "from": "2025-11-28 10:00", "to": "2025-11-28 15:00"}}}
 """
 
 
@@ -108,6 +114,8 @@ def parse_natural_language_query(user_query: str) -> dict:
 ВАЖНО:
 - Если в запросе указана дата в формате "28 ноября 2025", преобразуй в "2025-11-28"
 - Если указан период "с 1 по 5 ноября 2025", преобразуй в from: "2025-11-01", to: "2025-11-05"
+- Если указано время "с 10:00 до 15:00", добавь его к дате: from: "2025-11-28 10:00", to: "2025-11-28 15:00"
+- Если запрос про Video_snapshots и указан creator_id, ВСЕГДА добавляй фильтр creator_id в filters
 - Для подсчета общего количества используй operation: "count", field: "*"
 - Для подсчета уникальных значений используй operation: "count_distinct"
 - Для суммирования используй operation: "sum"

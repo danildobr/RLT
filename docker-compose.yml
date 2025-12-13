@@ -3,16 +3,50 @@ version: '3.8'
 services:
   db:
     image: postgres:14.3-alpine
-    container_name: procurement_db
+    container_name: video_analytics_db
     ports:
-      - "5431:5432"
+      - "${POSTGRES_PORT:-5431}:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d  
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build: .
+    container_name: video_analytics_bot
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Database
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: db  
+      POSTGRES_PORT: 5432  
+      
+      # Telegram
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      
+      # Yandex Cloud
+      YANDEX_CLOUD_API_KEY: ${YANDEX_CLOUD_API_KEY}
+      YANDEX_CLOUD_FOLDER_ID: ${YANDEX_CLOUD_FOLDER_ID}
+    volumes:
+      - ./bot.log:/app/bot.log
+      - ./logs:/app/logs
+      - ./videos.json:/app/videos.json  
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
 
 volumes:
   postgres_data:

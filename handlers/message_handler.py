@@ -50,8 +50,8 @@ async def handle_text_message(message: Message):
         return
     
     try:
-        # Показываем, что бот обрабатывает запрос
-        await message.answer("Обрабатываю запрос...")
+        # # Показываем, что бот обрабатывает запрос
+        # await message.answer("Обрабатываю запрос...")
         
         # Преобразуем запрос на естественном языке в структурированный запрос
         logger.info(f"Получен запрос от пользователя {message.from_user.id}: {user_query}")
