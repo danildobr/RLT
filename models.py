@@ -1,24 +1,14 @@
-import json
-import os
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship, sessionmaker
 from datetime import datetime 
-from sqlalchemy import (BigInteger, Boolean, DateTime, Text, create_engine, exists,
-                        Column, Integer, String, ForeignKey, LargeBinary)
-from sqlalchemy.orm import declarative_base, relationship, sessionmaker
-from dotenv import load_dotenv
-load_dotenv()
-
-user = os.getenv("POSTGRES_USER")
-password = os.getenv("POSTGRES_PASSWORD")
-host = os.getenv("POSTGRES_HOST", "localhost")
-port = os.getenv("POSTGRES_PORT", "5432")
-db = os.getenv("POSTGRES_DB")
-
-DATABASE_URL = f"postgresql://{user}:{password}@{host}:{port}/{db}"
-engine = create_engine(DATABASE_URL)
-Session = sessionmaker(bind=engine)
+from sqlalchemy import (DateTime,
+                        Column, Integer, String, ForeignKey)
+from sqlalchemy.orm import declarative_base, relationship
+from config import engine
 
 Base = declarative_base()
+
+# Создаем фабрику сессий
+Session = sessionmaker(bind=engine)
 
 class Videos(Base):
     '''Итоговая статистика по ролику '''
@@ -34,7 +24,7 @@ class Videos(Base):
     created_at = Column(DateTime, default=datetime.now)
     updated_at = Column(DateTime, default=datetime.now, onupdate=datetime.now)
     
-    snapshots = relationship("VideoSnapshots", back_populates="video")
+    snapshots = relationship("Video_snapshots", back_populates="video")
 
 class Video_snapshots (Base):
     '''Почасовые замеры по ролику'''

@@ -1,0 +1,104 @@
+2025-12-13 16:40:35.154 | ERROR    | __main__:<module>:53 - Критическая ошибка: Passing `parse_mode`, `disable_web_page_preview` or `protect_content` to Bot initializer is not supported anymore. These arguments have been removed in 3.7.0 version. Use `default=DefaultBotProperties(parse_mode=<ParseMode.HTML: 'HTML'>)` argument instead.
+2025-12-13 16:41:53.343 | INFO     | __main__:main:39 - Бот запущен и готов к работе
+2025-12-13 16:42:26.772 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: сколько видео есть в системе
+2025-12-13 16:42:26.773 | INFO     | services.llm_service:parse_natural_language_query:138 - Отправка запроса к YandexGPT: сколько видео есть в системе...
+2025-12-13 16:42:27.015 | ERROR    | services.llm_service:parse_natural_language_query:142 - Ошибка YandexGPT API: 401 - {"error":{"grpcCode":16,"httpCode":401,"message":"Unknown api key 'y0__****j-NA (E91611B2)'","httpStatus":"Unauthorized","details":[]}}
+2025-12-13 16:42:27.016 | ERROR    | services.llm_service:parse_natural_language_query:172 - Ошибка при работе с YandexGPT: YandexGPT API вернул ошибку: 401
+2025-12-13 16:42:27.018 | ERROR    | handlers.message_handler:handle_text_message:72 - Ошибка при обработке запроса: YandexGPT API вернул ошибку: 401
+2025-12-13 16:48:08.392 | INFO     | __main__:<module>:55 - Бот остановлен пользователем
+2025-12-13 16:50:13.519 | INFO     | __main__:main:39 - Бот запущен и готов к работе
+2025-12-13 16:50:39.767 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: сколько видео есть в системе
+2025-12-13 16:50:39.771 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: сколько видео есть в системе...
+2025-12-13 16:50:40.803 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {}}
+2025-12-13 16:50:40.805 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={}
+2025-12-13 16:50:40.886 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 358
+2025-12-13 16:50:41.001 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 358
+2025-12-13 16:51:21.750 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: Сколько видео у креатора с id ... вышло с 1 ноября 2025 по 5 ноября 2025?
+2025-12-13 16:51:21.754 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: Сколько видео у креатора с id ... вышло с 1 ноября...
+2025-12-13 16:51:23.360 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': '...', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}}
+2025-12-13 16:51:23.361 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': '...', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}
+2025-12-13 16:51:23.381 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 0
+2025-12-13 16:51:23.497 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 0
+2025-12-13 16:51:35.101 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: Сколько видео набрало больше 100000 просмотров?
+2025-12-13 16:51:35.104 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: Сколько видео набрало больше 100000 просмотров?...
+2025-12-13 16:51:36.108 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'views_count': {'>': 100000}}}
+2025-12-13 16:51:36.108 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={'views_count': {'>': 100000}}
+2025-12-13 16:51:36.115 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 5
+2025-12-13 16:51:36.220 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 5
+2025-12-13 16:51:44.102 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: На сколько просмотров в сумме выросли все видео 28 ноября 2025?
+2025-12-13 16:51:44.105 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: На сколько просмотров в сумме выросли все видео 28...
+2025-12-13 16:51:45.543 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'sum', 'field': 'delta_views_count', 'filters': {'date_range': {'field': 'created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}}
+2025-12-13 16:51:45.546 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=Video_snapshots, operation=sum, field=delta_views_count, filters={'date_range': {'field': 'created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}
+2025-12-13 16:51:45.615 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 14639
+2025-12-13 16:51:45.760 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 14639
+2025-12-13 16:52:00.866 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: у кого меньше всего лайков
+2025-12-13 16:52:00.868 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: у кого меньше всего лайков...
+2025-12-13 16:52:01.625 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'min', 'field': 'likes_count'}
+2025-12-13 16:52:01.628 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=min, field=likes_count, filters={}
+2025-12-13 16:52:01.630 | ERROR    | utils.db_queries:execute_query:25 - Ошибка выполнения запроса: Неизвестная операция: min
+2025-12-13 16:52:01.632 | ERROR    | handlers.message_handler:handle_text_message:72 - Ошибка при обработке запроса: Неизвестная операция: min
+2025-12-13 16:52:43.318 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: Сколько видео у креатора с id aca1061a9d324ecf8c3fa2bb32d7be63 вышло с 1 ноября 2025 по 5 ноября 2025?
+2025-12-13 16:52:43.322 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: Сколько видео у креатора с id aca1061a9d324ecf8c3f...
+2025-12-13 16:52:45.478 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}}
+2025-12-13 16:52:45.482 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': 'aca1061a9d324ecf8c3fa2bb32d7be63', 'date_range': {'field': 'video_created_at', 'from': '2025-11-01', 'to': '2025-11-05'}}
+2025-12-13 16:52:45.493 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 0
+2025-12-13 16:52:45.673 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 0
+2025-12-13 16:53:40.051 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: 2dade264da8a4bf4bd9cf3bd025678e7
+2025-12-13 16:53:40.054 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: 2dade264da8a4bf4bd9cf3bd025678e7...
+2025-12-13 16:53:41.118 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': '2dade264da8a4bf4bd9cf3bd025678e7'}}
+2025-12-13 16:53:41.119 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': '2dade264da8a4bf4bd9cf3bd025678e7'}
+2025-12-13 16:53:41.123 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 6
+2025-12-13 16:53:41.242 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 6
+2025-12-13 16:54:02.746 | INFO     | handlers.message_handler:handle_text_message:61 - Получен запрос от пользователя 268620664: Сколько видео у креатора с id 2dade264da8a4bf4bd9cf3bd025678e7 вышло с 1 ноября 2020 по 5 ноября 2025?
+2025-12-13 16:54:02.747 | INFO     | services.llm_service:parse_natural_language_query:152 - Отправка запроса к YandexGPT: Сколько видео у креатора с id 2dade264da8a4bf4bd9c...
+2025-12-13 16:54:04.495 | INFO     | services.llm_service:parse_natural_language_query:190 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'creator_id': '2dade264da8a4bf4bd9cf3bd025678e7', 'date_range': {'field': 'video_created_at', 'from': '2020-11-01', 'to': '2025-11-05'}}}
+2025-12-13 16:54:04.497 | INFO     | services.query_builder:build_sql_query:27 - Построение запроса: table=videos, operation=count, field=*, filters={'creator_id': '2dade264da8a4bf4bd9cf3bd025678e7', 'date_range': {'field': 'video_created_at', 'from': '2020-11-01', 'to': '2025-11-05'}}
+2025-12-13 16:54:04.505 | INFO     | services.query_builder:build_sql_query:149 - Результат запроса: 4
+2025-12-13 16:54:04.747 | INFO     | handlers.message_handler:handle_text_message:69 - Отправлен ответ пользователю 268620664: 4
+2025-12-13 16:59:33.442 | INFO     | __main__:<module>:55 - Бот остановлен пользователем
+2025-12-13 17:06:34.131 | INFO     | __main__:main:34 - Бот запущен и готов к работе
+2025-12-13 17:06:39.788 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: help
+2025-12-13 17:06:39.790 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: help...
+2025-12-13 17:06:40.645 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {}}
+2025-12-13 17:06:40.647 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={}
+2025-12-13 17:06:40.707 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 358
+2025-12-13 17:06:40.869 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 358
+2025-12-13 17:07:12.367 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: Сколько видео вышло 28 ноября 2025
+2025-12-13 17:07:12.370 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько видео вышло 28 ноября 2025...
+2025-12-13 17:07:13.831 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'date_range': {'field': 'video_created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}}
+2025-12-13 17:07:13.832 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'date_range': {'field': 'video_created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}
+2025-12-13 17:07:13.840 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 5
+2025-12-13 17:07:13.981 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 5
+2025-12-13 17:07:29.272 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: На сколько просмотров в сумме выросли все видео 28 ноября 2025
+2025-12-13 17:07:29.275 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: На сколько просмотров в сумме выросли все видео 28...
+2025-12-13 17:07:31.145 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'sum', 'field': 'delta_views_count', 'filters': {'date_range': {'field': 'created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}}
+2025-12-13 17:07:31.145 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=sum, field=delta_views_count, filters={'date_range': {'field': 'created_at', 'from': '2025-11-28', 'to': '2025-11-28'}}
+2025-12-13 17:07:31.154 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 14639
+2025-12-13 17:07:31.286 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 14639
+2025-12-13 17:07:44.247 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: Сколько разных видео получали новые просмотры 27 ноября 2025?
+2025-12-13 17:07:44.251 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: Сколько разных видео получали новые просмотры 27 н...
+2025-12-13 17:07:46.306 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'Video_snapshots', 'operation': 'count_distinct', 'field': 'video_id', 'filters': {'date_range': {'field': 'created_at', 'from': '2025-11-27', 'to': '2025-11-27'}, 'delta_views_count': {'>': 0}}}
+2025-12-13 17:07:46.309 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=Video_snapshots, operation=count_distinct, field=video_id, filters={'date_range': {'field': 'created_at', 'from': '2025-11-27', 'to': '2025-11-27'}, 'delta_views_count': {'>': 0}}
+2025-12-13 17:07:46.337 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 226
+2025-12-13 17:07:46.479 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 226
+2025-12-13 17:07:52.485 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: как дела?
+2025-12-13 17:07:52.488 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: как дела?...
+2025-12-13 17:07:52.881 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {}
+2025-12-13 17:07:52.882 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={}
+2025-12-13 17:07:52.888 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 358
+2025-12-13 17:07:53.003 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 358
+2025-12-13 17:07:56.919 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: что нового
+2025-12-13 17:07:56.922 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: что нового...
+2025-12-13 17:07:58.772 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': 'videos', 'operation': 'count', 'field': '*', 'filters': {'date_range': {'field': 'video_created_at', 'from': 'сегодняшняя дата в формате YYYY-MM-DD', 'to': 'сегодняшняя дата в формате YYYY-MM-DD'}}}
+2025-12-13 17:07:58.773 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=videos, operation=count, field=*, filters={'date_range': {'field': 'video_created_at', 'from': 'сегодняшняя дата в формате YYYY-MM-DD', 'to': 'сегодняшняя дата в формате YYYY-MM-DD'}}
+2025-12-13 17:07:58.776 | WARNING  | services.date_parser:parse_russian_date:71 - Не удалось распарсить дату: сегодняшняя дата в формате yyyy-mm-dd, используется текущая дата
+2025-12-13 17:07:58.777 | WARNING  | services.date_parser:parse_russian_date:71 - Не удалось распарсить дату: сегодняшняя дата в формате yyyy-mm-dd, используется текущая дата
+2025-12-13 17:07:58.783 | INFO     | services.query_builder:build_sql_query:145 - Результат запроса: 0
+2025-12-13 17:07:58.907 | INFO     | handlers.message_handler:handle_text_message:65 - Отправлен ответ пользователю 268620664: 0
+2025-12-13 17:08:05.214 | INFO     | handlers.message_handler:handle_text_message:57 - Получен запрос от пользователя 268620664: погода ?
+2025-12-13 17:08:05.218 | INFO     | services.llm_service:parse_natural_language_query:141 - Отправка запроса к YandexGPT: погода ?...
+2025-12-13 17:08:05.954 | INFO     | services.llm_service:parse_natural_language_query:179 - Получена структура запроса: {'table': None, 'operation': None, 'field': None, 'filters': None}
+2025-12-13 17:08:05.957 | INFO     | services.query_builder:build_sql_query:23 - Построение запроса: table=None, operation=None, field=None, filters=None
+2025-12-13 17:08:05.959 | ERROR    | utils.db_queries:execute_query:19 - Ошибка выполнения запроса: Неизвестная таблица: None
+2025-12-13 17:08:05.960 | ERROR    | handlers.message_handler:handle_text_message:68 - Ошибка при обработке запроса: Неизвестная таблица: None
+2025-12-13 17:08:48.151 | INFO     | __main__:<module>:50 - Бот остановлен пользователем

@@ -6,5 +6,4 @@ aiohttp==3.9.5
 python-dateutil==2.9.0  
 requests==2.32.3
 python-dotenv==1.0.1
-#для логгирования 
 loguru==0.7.2
